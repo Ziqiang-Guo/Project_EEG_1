@@ -1,7 +1,7 @@
 # Can we see "eyes closed" in brain signals?
 
 <!-- One or two sentences: what did you ask, and why is it interesting? -->
-____
+I wanted to find out what EEG can tell us by looking at how its frequencies change. I tested whether these changes can show if a person's eyes are open or closed, as a simple first step towards predicting behaviour from brain signals.
 
 ## Main results
 
@@ -24,7 +24,7 @@ ____
 ## Why I split the data by person
 
 <!-- Explain data leakage in your own words, in 2-3 sentences. -->
-____
+I do not want the model to see any test data while training. Each person has 24 windows that look similar, so if the same person were in both the training and test sets, the score could be too high. This is called data leakage. I split the data by person, so the score shows how well the model works on new people.
 
 | Model | Split by person | Shuffled windows (leaks) |
 |---|---|---|
@@ -34,8 +34,8 @@ ____
 ## Limitations
 
 <!-- Two or three. Think about how many people there are, and who the model fails on. -->
-- ____
-- ____
+- The dataset is small, with only 20 people, so the results may not be the same for a larger group.
+- I only used three features (theta, alpha and beta power), so the model may miss other useful information in the EEG signal.
 
 ## How to run it
 
